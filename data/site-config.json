@@ -1,0 +1,280 @@
+{
+  "brand": {
+    "name": "Rudeus",
+    "shortName": "Rudy",
+    "manifestName": "Rudeus Web Systems Studio",
+    "tagline": "Web Systems Studio",
+    "logoImage": "/social/rudy.jpg",
+    "applicationName": "Rudeus",
+    "siteUrl": "https://avix.dev",
+    "copyrightLabel": "Rudeus. All rights reserved."
+  },
+  "seo": {
+    "defaultTitle": "Rudeus | Web Developer & Discord Bot Builder",
+    "titleTemplate": "%s | Rudeus",
+    "description": "I build custom websites, Discord bots, automation flows, dashboards, and backend-backed systems for teams, founders, and operators.",
+    "locale": "en_IN",
+    "socialImageAlt": "Rudeus portfolio preview",
+    "keywords": [
+      "Rudeus",
+      "Rudy",
+      "web developer portfolio",
+      "website developer",
+      "discord bot developer",
+      "automation developer",
+      "team dashboard developer",
+      "next.js developer",
+      "full stack web developer"
+    ]
+  },
+  "theme": {
+    "themeColor": "#050505",
+    "backgroundColor": "#000000"
+  },
+  "routes": {
+    "home": "/#site-top",
+    "projects": "/build",
+    "inquiry": "/inquiry",
+    "contact": "/#contact"
+  },
+  "navigation": [
+    {
+      "label": "Projects",
+      "href": "/#projects"
+    },
+    {
+      "label": "FAQ",
+      "href": "/#faq"
+    },
+    {
+      "label": "Contact",
+      "href": "/#contact"
+    }
+  ],
+  "hero": {
+    "eyebrow": "Rudeus / Full-stack developer",
+    "title": "Websites. Discord bots. Automation.",
+    "titleLines": [
+      "Websites.",
+      "Discord bots.",
+      "Automation."
+    ],
+    "description": "I build websites, bots and dashboards that help teams manage communities and automate daily work.",
+    "secondaryCtaLabel": "See projects"
+  },
+  "sectionHeadings": {
+    "work": {
+      "eyebrow": "Projects",
+      "title": "Selected work"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Common questions"
+    }
+  },
+  "musicPlayer": {
+    "eyebrow": "Playlist",
+    "title": "Compact audio presence",
+    "description": "Use direct audio URLs or files from /public like /audio/track.mp3. MP3, WAV, OGG, M4A, and other browser-supported audio formats all work here.",
+    "autoplayVolume": 0.15,
+    "tracks": [
+      {
+        "title": "SUN GOES DOWN",
+        "artist": "-KSHMR",
+        "file": "/social/I.MP3"
+      },
+      {
+        "title": "São Paulo",
+        "artist": "-The Weeknd",
+        "file": "/social/SP.mp3"
+      },
+      {
+        "title": "Just Keep Watching",
+        "artist": "-F1",
+        "file": "/social/JKW.mp3"
+      },
+      {
+        "title": "Ultra Love",
+        "artist": "-KSHMR",
+        "file": "/social/UL.mp3"
+      }
+    ]
+  },
+  "caseStudies": [
+    {
+      "slug": "medtour-portal",
+      "client": "Medical Tourism Website",
+      "title": "MedTour Portal",
+      "summary": "A medical tourism website with an admin panel, inquiry forms, lead routing, and custom content management for travel-based patient workflows.",
+      "challenge": "The client needed a site that could explain medical travel services clearly while handling inquiries, destinations, and lead follow-up from one admin area.",
+      "solution": "I built a conversion-focused website with inquiry forms, admin controls, service pages, and structured content blocks that can be updated without touching the layout.",
+      "outcome": "Visitors get a cleaner path to submit an inquiry, and the internal team can manage lead flow, destination content, and updates from the admin panel.",
+      "metrics": [
+        "Inquiry forms",
+        "Admin panel",
+        "Lead routing"
+      ],
+      "resultDetails": [
+        "Designed the structure around conversion paths and travel-service clarity.",
+        "Built admin-friendly content sections for destinations, treatments, and enquiries.",
+        "Kept the interface lightweight so the site stays fast while still looking polished.",
+        "Left room for future service pages, contact steps, and lead tracking."
+      ]
+    },
+    {
+      "slug": "vault-moderation-suite",
+      "client": "Discord Moderation + Store",
+      "title": "Vault Moderation Suite",
+      "summary": "An advanced Discord system for server moderation, store handling, and organized access to perks like Nitro and other tracked items.",
+      "challenge": "The community needed moderation controls and store operations in one place without mixing them into messy manual chat handling.",
+      "solution": "I created a Discord automation stack with moderation actions, store workflows, logging, and a cleaner operator flow for staff to manage daily work.",
+      "outcome": "The server team can keep moderation organized and manage store activity with less friction and fewer repeated manual steps.",
+      "metrics": [
+        "Moderation",
+        "Store system",
+        "Discord bot"
+      ],
+      "resultDetails": [
+        "Merged moderation and store tasks into one cleaner staff workflow.",
+        "Added structured logging so actions are easier to review later.",
+        "Kept the bot modular for future product or perk expansions.",
+        "Made the system practical for day-to-day Discord operations."
+      ]
+    },
+    {
+      "slug": "frenzy-discord-infra",
+      "client": "8,000 Member Discord",
+      "title": "Frenzy Discord Infra",
+      "summary": "A Discord server build with webhook-driven updates, custom bot integration, and operational workflows tuned for a large member base.",
+      "challenge": "The server needed a reliable way to keep 8,000 members informed without overwhelming staff with repetitive manual announcements and maintenance.",
+      "solution": "I built webhook triggers, bot integration, moderation support, and update routing so the server could stay active and organized at scale.",
+      "outcome": "Members got faster updates and the staff workflow became easier to maintain as the community kept growing.",
+      "metrics": [
+        "Webhook system",
+        "Bot integration",
+        "8K members"
+      ],
+      "resultDetails": [
+        "Built webhook and bot touchpoints that could scale with the community size.",
+        "Created clearer announcement flows for updates, events, and moderation signals.",
+        "Designed the structure to keep staff overhead low as membership grew.",
+        "Kept the implementation adaptable for future community tooling."
+      ]
+    },
+    {
+      "slug": "marketing-agency-boost",
+      "client": "Marketing Agency Website",
+      "title": "Agency Growth Site",
+      "summary": "A marketing website for a marketing agency, built to look sharper, convert better, and help the agency reach more customers and clients.",
+      "challenge": "The existing presence was not doing enough to position the agency as premium or trustworthy when new leads landed on the site.",
+      "solution": "I rebuilt the site structure, content hierarchy, and visual rhythm around clearer offers, better social proof, and stronger calls to action.",
+      "outcome": "The agency got a more persuasive website that looks more polished on mobile and desktop while still being easy to update.",
+      "metrics": [
+        "Agency site",
+        "Lead capture",
+        "Responsive UI"
+      ],
+      "resultDetails": [
+        "Sharpened the positioning so the agency reads stronger at first glance.",
+        "Improved the conversion path for potential customers and client leads.",
+        "Kept content editable so the agency can swap services and proof later.",
+        "Balanced marketing polish with practical page speed and clarity."
+      ]
+    },
+    {
+      "slug": "melody-builder-lab",
+      "client": "Chord + MIDI Finder",
+      "title": "Melody Builder Lab",
+      "summary": "A chord and MIDI finder with a melody creator flow for generating ideas, learning patterns, and building music concepts faster.",
+      "challenge": "The user needed a creative tool that could help find chords, explore melodies, and turn musical ideas into something easier to work with.",
+      "solution": "I built an idea-friendly web app with clear musical input states, fast feedback, and structured tools for learning and creating melodies.",
+      "outcome": "The result is a music idea workspace that supports experimentation and makes musical creation feel more approachable.",
+      "metrics": [
+        "Chord finder",
+        "MIDI flow",
+        "Melody creator"
+      ],
+      "resultDetails": [
+        "Created a workflow that supports both learning and idea generation.",
+        "Kept the interface focused on musical actions instead of visual clutter.",
+        "Structured the app so future sound tools can be added cleanly.",
+        "Made it easier to move from idea to output without losing context."
+      ]
+    },
+    {
+      "slug": "audio-archive-store",
+      "client": "Audio Store Website",
+      "title": "Audio Archive Store",
+      "summary": "A website for storing audio ideas, songs, and projects in one organized place so tracks and sketches are easy to manage.",
+      "challenge": "The client wanted a clean place to add songs, keep audio ideas, and organize work without everything getting lost across folders.",
+      "solution": "I designed an audio-store style website with storage-oriented pages, easy organization, and a structure that can grow with new uploads.",
+      "outcome": "Audio ideas became easier to keep, review, and share because everything lived inside a cleaner web interface.",
+      "metrics": [
+        "Audio storage",
+        "Song library",
+        "Idea manager"
+      ],
+      "resultDetails": [
+        "Focused the layout on file organization and listening rather than decoration.",
+        "Kept room for future upload, filter, and sorting features.",
+        "Made the site feel like a proper workspace for creative audio notes.",
+        "Structured the pages so adding more tracks later stays simple."
+      ]
+    }
+  ],
+  "faqItems": [
+    {
+      "question": "Can I share a design reference?",
+      "answer": "Yes. Send a few examples and tell me what you like about them. I’ll adapt the layout and interactions to your brand."
+    },
+    {
+      "question": "Can my team manage updates?",
+      "answer": "Yes. I build dashboard controls so your team can update content and handle everyday tasks without editing code."
+    },
+    {
+      "question": "How do I start a project?",
+      "answer": "Add avixwzz on Discord, message @EzRudeus on X, or email avixwz@gmail.com with your project details."
+    }
+  ],
+  "socialPlatforms": [
+    {
+      "label": "Discord",
+      "href": "/#contact",
+      "icon": "/social/discord.svg",
+      "background": "#FFFFFF"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/avixwz",
+      "icon": "/social/github.svg",
+      "background": "#FFFFFF"
+    },
+    {
+      "label": "X",
+      "href": "https://x.com/EzRudeus",
+      "icon": "/social/x.svg",
+      "background": "#FFFFFF"
+    }
+  ],
+  "contact": {
+    "title": "Let’s work together.",
+    "email": "avixwz@gmail.com",
+    "methods": [
+      {
+        "label": "Discord",
+        "value": "@avixwzz",
+        "icon": "discord"
+      },
+      {
+        "label": "X",
+        "value": "@EzRudeus",
+        "icon": "x"
+      }
+    ],
+    "profile": {
+      "status": "Available for Work"
+    }
+  }
+}
+
+
