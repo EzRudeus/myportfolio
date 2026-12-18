@@ -89,7 +89,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className="h-full scroll-smooth"
     >
-      <body id="site-top" className="min-h-full bg-background text-foreground">
+      <body id="home" className="min-h-full bg-background text-foreground">
         <Script
           id="rudeus-structured-data"
           type="application/ld+json"

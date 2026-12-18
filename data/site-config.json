@@ -6,7 +6,7 @@
     "tagline": "Full-stack developer",
     "logoImage": "/social/rudy.jpg",
     "applicationName": "Rudeus",
-    "siteUrl": "https://avix.dev",
+    "siteUrl": "https://ezrudys.vercel.app",
     "copyrightLabel": "Rudeus. All rights reserved."
   },
   "seo": {
@@ -32,7 +32,7 @@
     "backgroundColor": "#000000"
   },
   "routes": {
-    "home": "/#site-top",
+    "home": "/#home",
     "projects": "/build",
     "inquiry": "/inquiry",
     "contact": "/#contact"
