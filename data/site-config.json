@@ -38,6 +38,7 @@
     "contact": "/#contact"
   },
   "navigation": [
+    { "label": "Game", "href": "/game" },
     {
       "label": "Projects",
       "href": "/#projects"
