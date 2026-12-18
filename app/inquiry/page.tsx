@@ -11,7 +11,7 @@ import { brandContent, contactDetails, siteRoutes } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "Inquiry",
   description:
-    "Send a project inquiry for websites, Discord systems, dashboards, and automation work.",
+    "Tell me about your project. I’m open to work on websites, Discord bots, and automation.",
   alternates: {
     canonical: `${brandContent.siteUrl}${siteRoutes.inquiry}`,
   },
@@ -42,7 +42,7 @@ export default function InquiryPage() {
                     {brandContent.name}
                   </p>
                   <h1 className="mt-4 max-w-[14ch] font-display text-[clamp(0.98rem,5vw,2rem)] leading-[1.06] tracking-[0.035em] uppercase text-foreground sm:tracking-[0.05em]">
-                    Send a project brief.
+                    What’s your idea?
                   </h1>
                   <p className="mt-5 max-w-2xl text-[0.8rem] leading-7 text-muted sm:text-[0.86rem] sm:leading-8">
                     Tell me what you need, add your budget or timeline if you have one, and include

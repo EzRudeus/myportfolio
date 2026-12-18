@@ -5,7 +5,7 @@ import "@fontsource/ibm-plex-mono/latin-600.css";
 import "@fontsource/press-start-2p/latin-400.css";
 import Script from "next/script";
 
-import { brandContent, seoContent, themeContent } from "@/lib/site-data";
+import { brandContent, seoContent, socialLinks, themeContent } from "@/lib/site-data";
 
 import "./globals.css";
 
@@ -62,20 +62,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const organizationSchema = {
+  const personSchema = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Person",
     name: brandContent.name,
     url: brandContent.siteUrl,
     description: seoContent.description,
-    slogan: brandContent.tagline,
-    serviceType: [
-      "Website development",
-      "Discord bot development",
-      "Automation systems",
-      "Team dashboards",
-    ],
-    areaServed: "Worldwide",
+    alternateName: brandContent.shortName,
+    jobTitle: brandContent.tagline,
+    image: new URL(brandContent.logoImage, brandContent.siteUrl).href,
+    sameAs: socialLinks.map(link => link.href).filter(url => url.startsWith("https://")),
   };
 
   const websiteSchema = {
@@ -99,7 +95,7 @@ export default function RootLayout({
           type="application/ld+json"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([organizationSchema, websiteSchema]),
+            __html: JSON.stringify([personSchema, websiteSchema]),
           }}
         />
         {children}
