@@ -1,8 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  --font-body: "IBM Plex Mono", monospace;
-  --font-heading: "Press Start 2P", monospace;
   --mint: #9affcb;
   --background: #000000;
   --foreground: #ffffff;

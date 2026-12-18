@@ -1,13 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/ibm-plex-mono/latin-400.css";
-import "@fontsource/ibm-plex-mono/latin-500.css";
-import "@fontsource/ibm-plex-mono/latin-600.css";
-import "@fontsource/press-start-2p/latin-400.css";
-import Script from "next/script";
+import localFont from "next/font/local";
+import { getImageProps } from "next/image";
 
 import { brandContent, seoContent, socialLinks, themeContent } from "@/lib/site-data";
 
 import "./globals.css";
+
+const bodyFont = localFont({
+  src: [
+    { path: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2", weight: "400" },
+    { path: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2", weight: "500" },
+    { path: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2", weight: "600" },
+  ],
+  variable: "--font-body",
+  fallback: ["monospace"],
+  adjustFontFallback: false,
+});
+
+const headingFont = localFont({
+  src: "../node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2",
+  weight: "400",
+  variable: "--font-heading",
+  fallback: ["monospace"],
+  adjustFontFallback: false,
+});
+
+const favicon = getImageProps({ src: brandContent.logoImage, alt: "", width: 40, height: 40 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(brandContent.siteUrl),
@@ -24,7 +42,7 @@ export const metadata: Metadata = {
   category: "technology",
   creator: brandContent.name,
   manifest: "/manifest.webmanifest",
-  icons: { icon: brandContent.logoImage, apple: brandContent.logoImage },
+  icons: { icon: favicon.props.src, apple: brandContent.logoImage },
   robots: {
     index: true,
     follow: true,
@@ -87,15 +105,14 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className="h-full scroll-smooth"
+      className={`${bodyFont.variable} ${headingFont.variable} h-full scroll-smooth`}
     >
       <body id="home" className="min-h-full bg-background text-foreground">
-        <Script
+        <script
           id="rudeus-structured-data"
           type="application/ld+json"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([personSchema, websiteSchema]),
+            __html: JSON.stringify([personSchema, websiteSchema]).replace(/</g, "\\u003c"),
           }}
         />
         {children}

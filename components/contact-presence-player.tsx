@@ -34,6 +34,13 @@ export function ContactPresencePlayer() {
     player.addEventListener("durationchange", syncDuration);
     player.addEventListener("loadedmetadata", syncDuration);
     const initialSync = requestAnimationFrame(syncDuration);
+    // Warm up the duration and seek bar just before the deck scrolls into view.
+    const warmup = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      warmup.disconnect();
+      if (player.readyState === 0 && player.paused) player.preload = "metadata";
+    }, { rootMargin: "280px 0px" });
+    warmup.observe(host.current);
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) player.pause();
       else if (resumeOnView.current) {
@@ -46,6 +53,7 @@ export function ContactPresencePlayer() {
       cancelAnimationFrame(initialSync);
       player.removeEventListener("durationchange", syncDuration);
       player.removeEventListener("loadedmetadata", syncDuration);
+      warmup.disconnect();
       observer.disconnect();
       player.pause();
       if (graph.current) void graph.current.context.close();
@@ -103,6 +111,9 @@ export function ContactPresencePlayer() {
         ctx.fillRect(Math.round(x * width) - 1, height / 2 - half, 2, half * 2);
       }
     };
+    const syncProgress = () => {
+      if (!playing || reduced.matches) draw();
+    };
     const animate = () => {
       draw();
       if (playing && !reduced.matches) frame = requestAnimationFrame(animate);
@@ -114,13 +125,13 @@ export function ContactPresencePlayer() {
     const resize = new ResizeObserver(draw);
     resize.observe(surface);
     reduced.addEventListener("change", restart);
-    player.addEventListener("timeupdate", draw);
+    player.addEventListener("timeupdate", syncProgress);
     animate();
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
       reduced.removeEventListener("change", restart);
-      player.removeEventListener("timeupdate", draw);
+      player.removeEventListener("timeupdate", syncProgress);
     };
   }, [index, playing]);
 
@@ -150,7 +161,7 @@ export function ContactPresencePlayer() {
 
   return (
     <div ref={host} className="music-deck" role="group" aria-label="Music player">
-      <audio ref={audio} src={tracks[0].file} preload="metadata" playsInline
+      <audio ref={audio} src={tracks[0].file} preload="none" playsInline
         onPlay={() => { setPlaying(true); setError(false); }}
         onPlaying={() => {
           if (!graph.current && navigator.userActivation?.hasBeenActive) connectAnalyser();
