@@ -23,7 +23,7 @@ export function CopyDiscord({ username, icon, iconOnly = false }: { username: st
   }
 
   return (
-    <button type="button" onClick={copy} aria-label="Copy Discord username"
+    <button type="button" onClick={copy} aria-label={iconOnly ? "Copy Discord username" : `Discord @${username}, copy username`}
       title="Copy Discord username"
       className={iconOnly
         ? "relative grid size-11 cursor-pointer place-items-center rounded-lg hover:bg-white/10"

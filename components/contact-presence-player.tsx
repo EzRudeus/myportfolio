@@ -6,6 +6,28 @@ import { musicPlayer } from "@/lib/site-data";
 
 const { tracks } = musicPlayer;
 
+const lastTrackKey = "rudeus.lastTrack";
+
+function rememberTrack(index: number) {
+  try {
+    localStorage.setItem(lastTrackKey, tracks[index].file);
+  } catch {
+    // Playback is still available when storage is disabled.
+  }
+}
+
+function startingTrack() {
+  let previous: string | null = null;
+  try {
+    previous = localStorage.getItem(lastTrackKey);
+  } catch {
+    // Use the whole playlist for visitors without storage.
+  }
+  const choices = tracks.filter(track => track.file !== previous);
+  if (!choices.length) return 0;
+  return tracks.indexOf(choices[Math.floor(Math.random() * choices.length)]);
+}
+
 function clock(seconds: number) {
   return Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
 }
@@ -15,6 +37,7 @@ export function ContactPresencePlayer() {
   const audio = useRef<HTMLAudioElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const graph = useRef<{ context: AudioContext; analyser: AnalyserNode } | null>(null);
+  const selected = useRef<number | null>(null);
   const resumeOnView = useRef(true);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -26,6 +49,12 @@ export function ContactPresencePlayer() {
   useEffect(() => {
     const player = audio.current;
     if (!player || !host.current) return;
+    if (selected.current === null) {
+      const first = startingTrack();
+      selected.current = first;
+      player.src = tracks[first].file;
+      rememberTrack(first);
+    }
     player.volume = musicPlayer.autoplayVolume;
     // Cached metadata can arrive before React attaches media event handlers.
     const syncDuration = () => {
@@ -33,7 +62,10 @@ export function ContactPresencePlayer() {
     };
     player.addEventListener("durationchange", syncDuration);
     player.addEventListener("loadedmetadata", syncDuration);
-    const initialSync = requestAnimationFrame(syncDuration);
+    const initialSync = requestAnimationFrame(() => {
+      setIndex(selected.current ?? 0);
+      syncDuration();
+    });
     // Warm up the duration and seek bar just before the deck scrolls into view.
     const warmup = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
@@ -149,7 +181,9 @@ export function ContactPresencePlayer() {
   function changeTrack(direction: number) {
     const player = audio.current;
     if (!player) return;
-    const next = (index + direction + tracks.length) % tracks.length;
+    const next = ((selected.current ?? index) + direction + tracks.length) % tracks.length;
+    selected.current = next;
+    rememberTrack(next);
     setIndex(next);
     setDuration(0);
     setElapsed(0);
@@ -161,7 +195,7 @@ export function ContactPresencePlayer() {
 
   return (
     <div ref={host} className="music-deck" role="group" aria-label="Music player">
-      <audio ref={audio} src={tracks[0].file} preload="none" playsInline
+      <audio ref={audio} preload="none" playsInline
         onPlay={() => { setPlaying(true); setError(false); }}
         onPlaying={() => {
           if (!graph.current && navigator.userActivation?.hasBeenActive) connectAnalyser();

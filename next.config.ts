@@ -24,6 +24,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/:folder(social|reactions)/:file*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+        ],
+      },
+      {
         source: "/:path*",
         headers: [
           {
@@ -78,6 +84,7 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   experimental: {
+    inlineCss: true,
     optimizePackageImports: ["lucide-react"],
   },
 };
