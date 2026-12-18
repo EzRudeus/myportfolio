@@ -225,16 +225,28 @@
   ],
   "faqItems": [
     {
-      "question": "Can I share a design reference?",
-      "answer": "Yes. Send a few examples and tell me what you like about them. I’ll adapt the layout and interactions to your brand."
+      "question": "What’s next after graduation?",
+      "answer": "I’m open to work as a full-stack developer. I’d love to build websites, Discord bots, or tools that take repetitive tasks off someone’s plate."
     },
     {
-      "question": "Can my team manage updates?",
-      "answer": "Yes. I build dashboard controls so your team can update content and handle everyday tasks without editing code."
+      "question": "Is it just you?",
+      "answer": "Yep, it’s just me, Rudy. I write the code, test it, and answer your messages. If you spot a bug, you’ve already found the right department."
     },
     {
-      "question": "How do I start a project?",
-      "answer": "Add avixwzz on Discord, message @EzRudeus on X, or email avixwz@gmail.com with your project details."
+      "question": "What did you build this site with?",
+      "answer": "I used Next.js, React, TypeScript, and Tailwind CSS. The site runs on Vercel. The little green snake runs on snacks."
+    },
+    {
+      "question": "How does Circuit Snake work?",
+      "answer": "The snake is a list of squares on a grid. Each tick adds a new head and removes the tail. Eat a pickup and the tail stays put for one tick. That’s how the snake grows."
+    },
+    {
+      "question": "How do you tackle a tricky bug?",
+      "answer": "First I try to make it happen twice. Then I narrow it down to the smallest example I can, fix it, and test the original steps again. “It works on my laptop” is where the investigation starts."
+    },
+    {
+      "question": "How can I reach you about work?",
+      "answer": "Email avixwz@gmail.com, message @EzRudeus on X, or add avixwzz on Discord. Send me the job description or a few lines about your project."
     }
   ],
   "socialPlatforms": [
