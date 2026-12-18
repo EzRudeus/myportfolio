@@ -184,13 +184,6 @@ button {
   background: rgba(255, 255, 255, 0.06);
 }
 
-.reveal-block {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  animation: reveal-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: var(--reveal-delay, 0s);
-}
-
 .pixel-kicker {
   position: relative;
   display: inline-flex;
@@ -350,26 +343,7 @@ button {
   }
 }
 
-
-
-@keyframes reveal-up {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .reveal-block {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-
   .pixel-button,
   .pixel-button-secondary,
   .nav-link {
@@ -394,7 +368,6 @@ button {
   }
 
 }
-
 
 a:focus-visible, button:focus-visible {
   outline: 2px solid var(--mint);

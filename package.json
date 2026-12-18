@@ -4,7 +4,7 @@
   "private": true,
   "description": "Rudeus web developer portfolio for websites, Discord bots, automation systems, and client work.",
   "author": "Rudeus",
-  "homepage": "https://avix.dev",
+  "homepage": "https://ezrudys.vercel.app",
   "license": "UNLICENSED",
   "keywords": [
     "rudeus",
@@ -21,8 +21,7 @@
     "dev:turbo": "next dev --turbopack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint",
-    "assets:sync": "node scripts/sync-brand-assets.mjs"
+    "lint": "eslint"
   },
   "packageManager": "npm@10",
   "engines": {

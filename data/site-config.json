@@ -32,13 +32,13 @@
     "backgroundColor": "#000000"
   },
   "routes": {
-    "home": "/#home",
-    "projects": "/build",
-    "inquiry": "/inquiry",
-    "contact": "/#contact"
+    "home": "/#home"
   },
   "navigation": [
-    { "label": "Game", "href": "/game" },
+    {
+      "label": "Game",
+      "href": "/game"
+    },
     {
       "label": "Projects",
       "href": "/#projects"
@@ -74,9 +74,6 @@
     }
   },
   "musicPlayer": {
-    "eyebrow": "Playlist",
-    "title": "On my playlist",
-    "description": "A few tracks I listen to while coding.",
     "autoplayVolume": 0.15,
     "tracks": [
       {
@@ -103,123 +100,63 @@
   },
   "caseStudies": [
     {
-      "slug": "medtour-portal",
-      "client": "Medical Tourism Website",
       "title": "MedTour Portal",
+      "client": "Medical Tourism Website",
       "summary": "I built a medical travel site where patients can send inquiries and admins can update destination pages.",
-      "challenge": "The client needed a site that could explain medical travel services clearly while handling inquiries, destinations, and lead follow-up from one admin area.",
-      "solution": "I built a conversion-focused website with inquiry forms, admin controls, service pages, and structured content blocks that can be updated without touching the layout.",
-      "outcome": "Patients can send an inquiry directly from the site. I put leads and destination updates in one admin panel.",
       "metrics": [
         "Inquiry forms",
         "Admin panel",
         "Lead routing"
-      ],
-      "resultDetails": [
-        "Made it easy to send an inquiry from a destination page.",
-        "Built admin-friendly content sections for destinations, treatments, and enquiries.",
-        "Kept the interface lightweight so the site stays fast while still looking polished.",
-        "Left room for future service pages, contact steps, and lead tracking."
       ]
     },
     {
-      "slug": "vault-moderation-suite",
-      "client": "Discord Moderation + Store",
       "title": "Vault Moderation Suite",
+      "client": "Discord Moderation + Store",
       "summary": "I built a Discord bot that handles moderation, logs store activity, and tracks perks like Nitro.",
-      "challenge": "The community needed moderation controls and store operations in one place without mixing them into messy manual chat handling.",
-      "solution": "I combined moderation commands, store actions, and logging in one Discord bot.",
-      "outcome": "Moderators can review actions and track purchases without switching tools.",
       "metrics": [
         "Moderation",
         "Store system",
         "Discord bot"
-      ],
-      "resultDetails": [
-        "Combined moderation and store commands in one bot.",
-        "Added structured logging so actions are easier to review later.",
-        "Kept the bot modular for future product or perk expansions.",
-        "Made the system practical for day-to-day Discord operations."
       ]
     },
     {
-      "slug": "frenzy-discord-infra",
-      "client": "8,000 Member Discord",
       "title": "Frenzy Discord Infra",
+      "client": "8,000 Member Discord",
       "summary": "I connected webhooks to a custom Discord bot to keep 8,000 members up to date.",
-      "challenge": "Posting every update by hand was getting difficult as the server grew to 8,000 members.",
-      "solution": "I built webhook triggers, bot integration, moderation support, and update routing so the server could stay active and organized at scale.",
-      "outcome": "Members now get updates as soon as a webhook fires.",
       "metrics": [
         "Webhook system",
         "Bot integration",
         "8K members"
-      ],
-      "resultDetails": [
-        "Built webhook and bot touchpoints that could scale with the community size.",
-        "Created clearer announcement flows for updates, events, and moderation signals.",
-        "Automated recurring announcements as membership grew.",
-        "Kept the implementation adaptable for future community tooling."
       ]
     },
     {
-      "slug": "marketing-agency-boost",
-      "client": "Marketing Website",
       "title": "Marketing Site",
+      "client": "Marketing Website",
       "summary": "I redesigned a marketing website so visitors can browse services and get in touch from their phones.",
-      "challenge": "First-time visitors had trouble finding the right service and the next step.",
-      "solution": "I rebuilt the site structure, content hierarchy, and visual rhythm around clearer offers, better social proof, and stronger calls to action.",
-      "outcome": "Visitors can browse services and reach the contact form on mobile and desktop.",
       "metrics": [
         "Marketing site",
         "Lead capture",
         "Responsive UI"
-      ],
-      "resultDetails": [
-        "Made the main services visible at a glance.",
-        "Improved the conversion path for potential customers and client leads.",
-        "Made service descriptions easy to update.",
-        "Balanced marketing polish with practical page speed and clarity."
       ]
     },
     {
-      "slug": "melody-builder-lab",
-      "client": "Chord + MIDI Finder",
       "title": "Melody Builder Lab",
+      "client": "Chord + MIDI Finder",
       "summary": "I made a tool for finding chords, exploring MIDI patterns, and turning a short idea into a melody.",
-      "challenge": "The user needed a creative tool that could help find chords, explore melodies, and turn musical ideas into something easier to work with.",
-      "solution": "I built an idea-friendly web app with clear musical input states, fast feedback, and structured tools for learning and creating melodies.",
-      "outcome": "The result is a music idea workspace that supports experimentation and makes musical creation feel more approachable.",
       "metrics": [
         "Chord finder",
         "MIDI flow",
         "Melody creator"
-      ],
-      "resultDetails": [
-        "Created a workflow that supports both learning and idea generation.",
-        "Kept the interface focused on musical actions instead of visual clutter.",
-        "Structured the app so future sound tools can be added cleanly.",
-        "Made it easier to move from idea to output without losing context."
       ]
     },
     {
-      "slug": "audio-archive-store",
-      "client": "Audio Store Website",
       "title": "Audio Archive Store",
+      "client": "Audio Store Website",
       "summary": "I built a library for song sketches and finished tracks so musicians can revisit an idea without digging through folders.",
-      "challenge": "The client wanted a clean place to add songs, keep audio ideas, and organize work without everything getting lost across folders.",
-      "solution": "I designed an audio-store style website with storage-oriented pages, easy organization, and a structure that can grow with new uploads.",
-      "outcome": "Audio ideas became easier to keep, review, and share because everything lived inside a cleaner web interface.",
       "metrics": [
         "Audio storage",
         "Song library",
         "Idea manager"
-      ],
-      "resultDetails": [
-        "Focused the layout on file organization and listening rather than decoration.",
-        "Kept room for future upload, filter, and sorting features.",
-        "Made the site feel like a proper workspace for creative audio notes.",
-        "Structured the pages so adding more tracks later stays simple."
       ]
     }
   ],
@@ -253,20 +190,17 @@
     {
       "label": "Discord",
       "href": "/#contact",
-      "icon": "/social/discord.svg",
-      "background": "#FFFFFF"
+      "icon": "/social/discord.svg"
     },
     {
       "label": "GitHub",
       "href": "https://github.com/EzRudeus",
-      "icon": "/social/github.svg",
-      "background": "#FFFFFF"
+      "icon": "/social/github.svg"
     },
     {
       "label": "X",
       "href": "https://x.com/EzRudeus",
-      "icon": "/social/x.svg",
-      "background": "#FFFFFF"
+      "icon": "/social/x.svg"
     }
   ],
   "contact": {
@@ -289,5 +223,3 @@
     }
   }
 }
-
-
