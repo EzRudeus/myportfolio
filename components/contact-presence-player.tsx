@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { musicPlayer } from "@/lib/site-data";
 
 const { tracks } = musicPlayer;
+const sampleCount = 2048;
 
 const lastTrackKey = "rudeus.lastTrack";
 
@@ -36,7 +37,7 @@ export function ContactPresencePlayer() {
   const host = useRef<HTMLDivElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const graph = useRef<{ context: AudioContext; analyser: AnalyserNode } | null>(null);
+  const graph = useRef<{ context: AudioContext; analyser: AnalyserNode; connected: boolean } | null>(null);
   const selected = useRef<number | null>(null);
   const resumeOnView = useRef(true);
   const [index, setIndex] = useState(0);
@@ -96,16 +97,26 @@ export function ContactPresencePlayer() {
   function connectAnalyser() {
     const player = audio.current;
     if (!player || !window.AudioContext) return;
-    if (!graph.current) {
-      const context = new AudioContext();
-      const analyser = context.createAnalyser();
-      analyser.fftSize = 1024;
-      analyser.smoothingTimeConstant = 0.78;
-      context.createMediaElementSource(player).connect(analyser);
-      analyser.connect(context.destination);
-      graph.current = { context, analyser };
+    try {
+      if (!graph.current) {
+        const context = new AudioContext();
+        const analyser = context.createAnalyser();
+        analyser.fftSize = sampleCount;
+        graph.current = { context, analyser, connected: false };
+      }
+      const node = graph.current;
+      // Keep native playback intact until the browser allows Web Audio.
+      const attach = () => {
+        if (graph.current !== node || node.connected || node.context.state !== "running") return;
+        node.context.createMediaElementSource(player).connect(node.analyser);
+        node.analyser.connect(node.context.destination);
+        node.connected = true;
+      };
+      if (node.context.state === "running") attach();
+      else void node.context.resume().then(attach).catch(() => {});
+    } catch {
+      // Audio playback can still work on devices without an available context.
     }
-    void graph.current.context.resume().catch(() => {});
   }
 
   useEffect(() => {
@@ -114,7 +125,9 @@ export function ContactPresencePlayer() {
     const player = audio.current;
     if (!surface || !ctx || !player) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const bins = new Uint8Array(512);
+    const samples = new Float32Array(sampleCount);
+    let levels = new Float32Array(0);
+    let lastFrame = 0;
     let frame = 0;
 
     const draw = () => {
@@ -130,24 +143,36 @@ export function ContactPresencePlayer() {
       const live = playing && !reduced.matches;
       const progress = player.currentTime / (player.duration || 1);
       const count = Math.max(1, Math.floor(width / 4));
-      const phase = index * 2 + (live ? player.currentTime * 2.5 : 0);
-      if (live) graph.current?.analyser.getByteFrequencyData(bins);
+      const analyser = graph.current?.connected ? graph.current.analyser : null;
+      if (levels.length !== count) levels = new Float32Array(count);
+      const active = live && analyser && !player.paused && player.readyState >= 2;
+      if (active) analyser.getFloatTimeDomainData(samples);
+
       for (let i = 0; i < count; i++) {
         const x = (i + 0.5) / count;
-        const envelope = Math.abs(Math.sin(x * 11 + phase) * Math.cos(x * 19 - phase * 0.6));
-        const detail = Math.abs(Math.sin(i * 17.3 + index));
-        const energy = bins[Math.floor(2 + 230 * Math.pow(Math.abs(2 * x - 1), 2))] / 255;
-        const amplitude = Math.min(1, .1 + envelope * (.2 + detail * .45) + energy * .45);
-        const half = Math.round(amplitude * (height / 2 - 1));
-        ctx.fillStyle = x <= progress ? "#9affcb" : "rgba(178,214,202,.55)";
+        if (active) {
+          // Each bar covers one slice of the most recent audio window.
+          const start = Math.floor(i * sampleCount / count);
+          const end = Math.floor((i + 1) * sampleCount / count);
+          let peak = 0;
+          for (let j = start; j < end; j++) peak = Math.max(peak, Math.abs(samples[j]));
+          const target = Math.min(1, Math.sqrt(peak * 5));
+          levels[i] += (target - levels[i]) * (target > levels[i] ? 0.85 : 0.32);
+        }
+        const amplitude = active ? levels[i] : 0.18 + 0.42 * Math.abs(Math.sin(x * 11 + index) * Math.cos(i * 1.7));
+        const half = Math.max(1, Math.round(amplitude * (height / 2 - 1)));
+        ctx.fillStyle = x <= progress ? "#9affcb" : "rgba(178,214,202,.65)";
         ctx.fillRect(Math.round(x * width) - 1, height / 2 - half, 2, half * 2);
       }
     };
     const syncProgress = () => {
       if (!playing || reduced.matches) draw();
     };
-    const animate = () => {
-      draw();
+    const animate = (time = 0) => {
+      if (!time || time - lastFrame >= 32) {
+        draw();
+        lastFrame = time;
+      }
       if (playing && !reduced.matches) frame = requestAnimationFrame(animate);
     };
     const restart = () => {
@@ -197,9 +222,7 @@ export function ContactPresencePlayer() {
     <div ref={host} className="music-deck" role="group" aria-label="Music player">
       <audio ref={audio} preload="none" playsInline
         onPlay={() => { setPlaying(true); setError(false); }}
-        onPlaying={() => {
-          if (!graph.current && navigator.userActivation?.hasBeenActive) connectAnalyser();
-        }}
+        onPlaying={connectAnalyser}
         onPause={() => setPlaying(false)}
         onError={() => setError(true)}
         onEnded={() => changeTrack(1)}

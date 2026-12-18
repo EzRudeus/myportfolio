@@ -100,6 +100,16 @@
   },
   "caseStudies": [
     {
+      "title": "How",
+      "client": "AI Tutor & Prompt Lab",
+      "summary": "I built How to make AI and algorithms easier to explore. You can step through binary search, experiment with token sampling, or quiz yourself on 41 topics. The optional tutor runs in your browser without an API key. Prompt Lab turns an idea into a project brief with six reusable developer skills.",
+      "metrics": [
+        "JavaScript",
+        "Transformers.js",
+        "On-device AI"
+      ]
+    },
+    {
       "title": "MedTour Portal",
       "client": "Medical Tourism Website",
       "summary": "I built a medical travel site where patients can send inquiries and admins can update destination pages.",
