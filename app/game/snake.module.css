@@ -1,0 +1,93 @@
+.arcade {
+  max-width: min(100%, max(430px, calc(150svh - 462px)));
+  margin: auto;
+  user-select: none;
+}
+.arcade button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  border-radius: 9px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.action {
+  padding: 0 12px;
+  background: var(--mint);
+  color: #051c14;
+  font-size: 12px;
+  font-weight: 600;
+}
+.action:hover { background: #ceffe6; }
+.stats, .stats span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.stats {
+  justify-content: space-between;
+  margin: 16px 0 10px;
+  font-size: clamp(11px, 2vw, 13px);
+  color: #bbccc7;
+}
+.stats b { color: var(--mint); font-weight: 600; }
+.stats svg { color: #ffd666; }
+.board {
+  position: relative;
+  touch-action: none;
+  overflow: hidden;
+  border: 1px solid #9affcb69;
+  border-radius: 10px;
+  background: radial-gradient(ellipse, #102c24, #05110f);
+  box-shadow: 0 0 44px #32fa9d0d, inset 0 0 30px #0006;
+}
+.board svg { display: block; width: 100%; }
+.pickup { filter: drop-shadow(0 0 4px currentColor); color: #ff9b8a70; }
+.message:not(:empty) {
+  position: absolute;
+  inset: 22% 0 auto;
+  text-align: center;
+  font: clamp(12px, 3vw, 20px)/1.5 var(--font-heading);
+  text-shadow: 0 3px 0 #000;
+  pointer-events: none;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 16px 0;
+}
+.controls button {
+  width: clamp(52px, 15vw, 66px);
+  border: 1px solid #ffffff25;
+  background: #ffffff09;
+  color: var(--mint);
+}
+.controls button:disabled { opacity: .45; cursor: default; }
+.controls button:enabled:is(:hover,:active) { background: #9affcb22; border-color: var(--mint); }
+@media (max-width: 359px) {
+  .stats svg { display: none; }
+  .action { padding: 0 7px; font-size: 11px; }
+}
+.reaction {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 13%;
+  gap: 8px;
+  background: #02100ec9;
+  color: var(--mint);
+  font-size: clamp(12px, 2vw, 15px);
+}
+.reaction img {
+  width: 28%;
+  height: auto;
+  image-rendering: pixelated;
+  border-radius: 8px;
+}
+.reaction + .message:not(:empty) { top: 10%; }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Pause, Play, RotateCcw, Trophy } from "lucide-react";
 import { advance, bonus, cols, initial, rows, steps, type Direction } from "./engine";
 import styles from "./snake.module.css";
@@ -13,8 +14,25 @@ const arrows = { left: ArrowLeft, up: ArrowUp, down: ArrowDown, right: ArrowRigh
 const recordKey = "rudeus.circuit-snake.best";
 const digits = (n: number) => String(n).padStart(4, "0");
 
+const reactions = [
+  { file: "waterworks", caption: "I was attached to that tail." },
+  { file: "dizzy", caption: "Who moved the wall?" },
+  { file: "toast", caption: "My last brain cell." },
+];
+
+function CrashReaction({ index }: { index: number }) {
+  const { file, caption } = reactions[index];
+  return (
+    <div className={styles.reaction}>
+      <Image unoptimized loading="eager" src={`/reactions/${file}.gif`} alt="" width={144} height={120} />
+      <span>{caption}</span>
+    </div>
+  );
+}
+
 export function Snake() {
   const [game, setGame] = useState(initial);
+  const [reaction, setReaction] = useState(-1);
   const [best, setBest] = useState(0);
   const turns = useRef<Direction[]>([]);
   const touch = useRef<[number, number] | null>(null);
@@ -34,13 +52,22 @@ export function Snake() {
     return () => cancelAnimationFrame(id);
   }, [score]);
 
+  const chooseReaction = useCallback(() => {
+    const roll = Math.random();
+    setReaction(last => {
+      if (last < 0) return Math.floor(roll * reactions.length);
+      return (last + 1 + Math.floor(roll * (reactions.length - 1))) % reactions.length;
+    });
+  }, []);
+
   const toggle = useCallback(() => {
+    if (phase === "ready" || ended) chooseReaction();
     turns.current = [];
     setGame(old => {
       if (old.phase === "over" || old.phase === "won") return { ...initial(), phase: "running" };
       return { ...old, phase: old.phase === "running" ? "paused" : "running" };
     });
-  }, []);
+  }, [phase, ended, chooseReaction]);
 
   const turn = useCallback((next: Direction) => {
     if (phase !== "running" && phase !== "ready") return;
@@ -48,8 +75,11 @@ export function Snake() {
     const last = queue.at(-1) ?? direction;
     if (steps[last] === -steps[next]) return;
     if (queue.length < 2 && next !== last) queue.push(next);
-    if (phase === "ready") setGame(old => ({ ...old, phase: "running" }));
-  }, [direction, phase]);
+    if (phase === "ready") {
+      chooseReaction();
+      setGame(old => ({ ...old, phase: "running" }));
+    }
+  }, [direction, phase, chooseReaction]);
 
   useEffect(() => {
     function keydown(event: KeyboardEvent) {
@@ -132,6 +162,7 @@ export function Snake() {
             </g>
           ))}
         </svg>
+        {phase === "over" && <CrashReaction index={reaction} />}
         <div role="status" className={styles.message}>
           {phase === "ready" ? "Ready?" : phase === "paused" ? "Paused" : ended ? phase === "won" ? "Board cleared!" : "Game over" : ""}
         </div>
@@ -147,3 +178,4 @@ export function Snake() {
     </section>
   );
 }
+
