@@ -1,3 +1,4 @@
+import { getWebhookUrl } from "@/lib/inquiry-webhook";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -17,7 +18,10 @@ export const metadata: Metadata = {
   },
 };
 
+export const dynamic = "force-dynamic";
+
 export default function InquiryPage() {
+  const canSubmit = Boolean(getWebhookUrl());
   return (
     <>
       <SiteHeader />
@@ -72,11 +76,13 @@ export default function InquiryPage() {
                 <div className="relative min-w-0">
                   <div className="pointer-events-none absolute bottom-6 left-0 top-2 hidden w-px bg-[linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.03))] lg:left-4 lg:block" />
                   <div className="relative pl-0 lg:pl-10">
-                    <div className="border-y border-white/8 py-1.5">
-                      <InquiryForm />
-                    </div>
-                    <div className="mt-4 text-[0.66rem] text-muted">
-                      Prefer email? <a className="text-sm text-[var(--mint)] underline" href={`mailto:${contactDetails.email}?subject=Project%20Inquiry`}>{contactDetails.email}</a>
+                    {canSubmit && <InquiryForm />}
+                    <div className="mt-4 text-sm text-muted">
+                      <p>{canSubmit ? "Prefer email?" : "Email me your project idea"}</p>
+                      <a className="mt-2 inline-flex min-h-11 items-center rounded-lg bg-[var(--mint)] px-4 font-semibold text-black hover:brightness-90"
+                        href={`mailto:${contactDetails.email}?subject=Project%20Inquiry`}>
+                        {contactDetails.email}
+                      </a>
                     </div>
                   </div>
                 </div>

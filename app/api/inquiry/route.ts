@@ -1,3 +1,4 @@
+import { getWebhookUrl } from "@/lib/inquiry-webhook";
 import { NextResponse } from "next/server";
 
 import { brandContent, siteRoutes } from "@/lib/site-data";
@@ -12,22 +13,6 @@ type DiscordWebhookResponse = {
   message?: string;
   code?: number;
 };
-
-function getWebhookUrl() {
-  return process.env.DISCORD_WEBHOOK_URL?.trim() ?? "";
-}
-
-function isDiscordWebhookUrl(value: string) {
-  try {
-    const url = new URL(value);
-    return (
-      (url.hostname === "discord.com" || url.hostname === "discordapp.com") &&
-      url.pathname.startsWith("/api/webhooks/")
-    );
-  } catch {
-    return false;
-  }
-}
 
 function getRequestIp(request: Request) {
   const forwardedFor = request.headers.get("x-forwarded-for");
@@ -50,7 +35,7 @@ function safeEmbedValue(value: string) {
 export async function POST(request: Request) {
   const webhookUrl = getWebhookUrl();
 
-  if (!webhookUrl || !isDiscordWebhookUrl(webhookUrl)) {
+  if (!webhookUrl) {
     return NextResponse.json(
       {
         ok: false,

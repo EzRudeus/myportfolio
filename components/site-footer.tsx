@@ -1,9 +1,11 @@
+import { CopyDiscord } from "./copy-discord";
 import Image from "next/image";
 
 import { BrandMark } from "@/components/brand-mark";
 import { siteRoutes, brandContent, contactDetails, navLinks, socialLinks } from "@/lib/site-data";
 
 export function SiteFooter() {
+  const discord = contactDetails.methods.find(item => item.icon === "discord");
   return (
     <footer className="py-4">
       <div className="section-shell">
@@ -23,7 +25,9 @@ export function SiteFooter() {
             ))}
           </nav>
           <div className="flex gap-1">
-            {socialLinks.map(link => (
+            {socialLinks.map(link => link.label === "Discord" && discord ? (
+              <CopyDiscord key={link.label} iconOnly username={discord.value.replace(/^@/, "")} icon={link.icon} />
+            ) : (
               <a key={link.label} href={link.href} target={link.href.startsWith("/") ? undefined : "_blank"} rel="noreferrer"
                 aria-label={link.label}
                 className="grid size-11 place-items-center rounded-lg hover:bg-white/10">
